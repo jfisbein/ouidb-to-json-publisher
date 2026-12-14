@@ -2,7 +2,7 @@
 # Pin the build stage to the builder's native platform: the output is a portable
 # (architecture-independent) fat jar, so Maven never needs to run under emulation.
 # Only the small final JRE stage below fans out per target architecture.
-FROM --platform=$BUILDPLATFORM maven:3.9.9-eclipse-temurin-21-jammy AS maven
+FROM --platform=$BUILDPLATFORM maven:3.9-eclipse-temurin-25-noble AS maven
 
 # copy the project files
 COPY ./pom.xml ./pom.xml
@@ -17,7 +17,7 @@ COPY ./src ./src
 RUN mvn package --batch-mode --quiet -Dmaven.test.skip=true -Dmaven.javadoc.skip=true -Djacoco.skip=true
 
 # final base image
-FROM eclipse-temurin:21-jre-jammy
+FROM eclipse-temurin:25-jre-noble
 
 # Build-time metadata as defined at https://github.com/opencontainers/image-spec/blob/master/annotations.md
 LABEL org.opencontainers.image.title="OUIDB to JSON publisher" \
